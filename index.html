@@ -3,124 +3,205 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>末日清道夫 · 俯视角肉鸽丧尸射击</title>
-    <script type="module" crossorigin src="./assets/index-Cv3gcjF3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D2PpFX8Z.css">
+    <title>末日清道夫 · 废土肉鸽射击</title>
+    <script type="module" crossorigin src="./assets/index-DlYe1Hpu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CuX6KH6Y.css">
   </head>
   <body>
     <div id="app">
       <canvas id="game-canvas"></canvas>
 
-      <!-- Top HUD -->
+      <!-- V7: Landscape-First Orientation Recommendation Banner -->
+      <div id="landscape-tip-banner" class="landscape-tip-banner">
+        <span id="landscape-tip-text">📱 横屏体验最佳 · 推荐横持手机体验双摇杆射击（竖屏亦可使用）</span>
+        <button id="btn-dismiss-landscape-tip" class="tip-close-btn" title="关闭提示">✕</button>
+      </div>
+
+      <!-- Soul Knight Inspired Wasteland HUD -->
       <div id="hud" class="hidden">
+        <!-- Top-Left: Avatar + HP / Armor / Energy(XP) -->
         <div class="hud-top-left">
-          <div class="stat-bar hp-bar-wrap">
-            <div class="bar-label">
-              <span>生命</span>
-              <span id="hp-text">100 / 100</span>
+          <div class="sk-status-box">
+            <div class="sk-avatar" id="hud-avatar">
+              <span class="sk-avatar-icon" id="hud-avatar-icon">🪖</span>
+              <span class="sk-lv-badge" id="level-text">Lv.1</span>
             </div>
-            <div class="bar-track"><div id="hp-fill" class="bar-fill hp-fill"></div></div>
-          </div>
-          <div class="stat-bar xp-bar-wrap">
-            <div class="bar-label">
-              <span id="level-text">Lv.1</span>
-              <span id="xp-text">0 / 22</span>
+            <div class="sk-bars">
+              <div class="sk-bar-row">
+                <span class="sk-bar-ico hp-ico">♥</span>
+                <div class="sk-bar-track">
+                  <div id="hp-fill" class="sk-bar-fill hp-fill"></div>
+                  <span class="sk-bar-val" id="hp-text">100/100</span>
+                </div>
+              </div>
+              <div class="sk-bar-row">
+                <span class="sk-bar-ico armor-ico">🛡</span>
+                <div class="sk-bar-track">
+                  <div id="armor-fill" class="sk-bar-fill armor-fill"></div>
+                  <span class="sk-bar-val" id="armor-text">护甲 0%</span>
+                </div>
+              </div>
+              <div class="sk-bar-row">
+                <span class="sk-bar-ico xp-ico">⚡</span>
+                <div class="sk-bar-track">
+                  <div id="xp-fill" class="sk-bar-fill xp-fill"></div>
+                  <span class="sk-bar-val" id="xp-text">0/35</span>
+                </div>
+              </div>
             </div>
-            <div class="bar-track"><div id="xp-fill" class="bar-fill xp-fill"></div></div>
           </div>
-          <div class="roll-row">
-            <span class="pill" id="roll-pill">翻滚 [Space] 就绪</span>
-            <span class="pill mat-pill" id="mat-pill">⚙ 材料: 0</span>
-            <span class="pill shard-pill" id="shard-pill">💎 碎片: 0</span>
+          <div class="sk-left-sub">
+            <button class="sk-pill skill-pill ready" id="skill-pill" title="释放角色主动技能 [Shift / 右键]">🔫 技能 [Shift]</button>
+            <span class="sk-pill ready" id="roll-pill">翻滚 [Space]</span>
+            <div id="statue-buffs" class="statue-buffs"></div>
+            <div id="teammate-panel" class="teammate-panel"></div>
           </div>
-          <div id="teammate-panel" class="teammate-panel"></div>
         </div>
 
+        <!-- Top-Center: Compact Wave Plaque & Event Banner -->
         <div class="hud-top-center">
-          <div class="wave-badge">
-            <div class="wave-title" id="wave-text">第 1 波</div>
-            <div class="wave-sub" id="wave-sub">剩余丧尸: 0</div>
-          </div>
-          <div class="score-line">
-            <span>分数 <strong id="score-text">0</strong></span>
-            <span>击杀 <strong id="kills-text">0</strong></span>
-            <span>最高 <strong id="hud-best-text">0</strong></span>
+          <div class="sk-wave-plaque">
+            <div class="sk-wave-main">
+              <span class="wave-title" id="wave-text">第 1 波</span>
+              <span class="wave-sep">·</span>
+              <span class="wave-sub" id="wave-sub">剩余 0</span>
+            </div>
+            <div class="sk-wave-meta">
+              <span class="map-pill" id="map-pill">🏥 医院</span>
+              <span>分 <strong id="score-text">0</strong></span>
+              <span>杀 <strong id="kills-text">0</strong></span>
+              <span class="hide-portrait">高 <strong id="hud-best-text">0</strong></span>
+            </div>
           </div>
           <div id="event-banner" class="event-banner hidden"></div>
         </div>
 
+        <!-- Top-Right: Resources + Pause/Tools (Minimap sits directly below on canvas) -->
         <div class="hud-top-right">
-          <div class="hud-actions">
-            <button id="btn-blackmarket-hud" class="hud-btn bm-btn hidden" title="开启黑市交易">🕵️ 黑市</button>
-            <button id="btn-craft" class="hud-btn craft-btn hidden" title="合成隐藏神器">⚡ 合成神器</button>
-            <button id="btn-codex-hud" class="hud-btn" title="神器图鉴">📖</button>
-            <button id="btn-mobile-mode" class="hud-btn" title="切换触控/键鼠模式">📱</button>
-            <button id="btn-settings-hud" class="hud-btn" title="设置">⚙</button>
-            <button id="btn-pause" class="hud-btn" title="暂停">⏸</button>
+          <div class="sk-res-row">
+            <span class="sk-res-pill mat-pill" id="mat-pill">⚙ 0</span>
+            <span class="sk-res-pill shard-pill" id="shard-pill">💎 0</span>
+            <button id="btn-pause" class="hud-btn pause-btn" title="暂停 [P/Esc]">⏸</button>
           </div>
-          <div class="perf-tag" id="perf-tag">60 FPS · 0 丧尸</div>
+          <div class="hud-actions">
+            <button id="btn-pending-levelup" class="hud-btn levelup-ready-btn hidden" title="打开待选强化 [U]">⬆ 升级 ×1</button>
+            <button id="btn-blackmarket-hud" class="hud-btn bm-btn hidden" title="开启黑市交易 [F]">🕵️ 黑市</button>
+            <button id="btn-craft" class="hud-btn craft-btn hidden" title="合成隐藏神器">⚡ 合成</button>
+            <button id="btn-autoaim-hud" class="hud-btn active" title="自动瞄准辅助 [R]">🎯</button>
+            <button id="btn-mobile-mode" class="hud-btn" title="切换触控/键鼠模式">📱</button>
+            <button id="btn-codex-hud" class="hud-btn hide-portrait" title="神器图鉴">📖</button>
+            <button id="btn-settings-hud" class="hud-btn" title="设置">⚙</button>
+          </div>
+          <div class="perf-tag" id="perf-tag">60 FPS · 0</div>
         </div>
 
-        <!-- Bottom Weapon Hotbar -->
+        <!-- Bottom Weapon Hotbar (Desktop / Landscape) & Toast -->
         <div class="hud-bottom">
-          <div id="weapon-bar" class="weapon-bar"></div>
           <div id="banner-toast" class="banner-toast hidden"></div>
+          <div id="weapon-bar" class="weapon-bar"></div>
         </div>
 
-        <!-- Mobile Virtual Controls -->
+        <!-- V7: Landscape-First Dual-Stick Mobile Controls -->
         <div id="mobile-controls" class="mobile-controls hidden">
+          <!-- Left Move Joystick -->
           <div id="joystick-zone" class="joystick-zone">
             <div id="joystick-base" class="joystick-base">
               <div id="joystick-knob" class="joystick-knob"></div>
             </div>
+            <span class="stick-hint">移动</span>
           </div>
-          <div class="mobile-actions">
-            <button id="btn-mobile-roll" class="mobile-btn roll-btn">翻滚</button>
-            <button id="btn-mobile-fire" class="mobile-btn fire-btn active">自动开火</button>
+
+          <!-- Right Aim & Shoot Joystick + Action Buttons Cluster -->
+          <div class="sk-right-controls">
+            <button id="btn-mobile-autoaim" class="sk-mini-toggle active" aria-label="切换自瞄">
+              <span id="mobile-autoaim-lbl">🎯 自瞄开</span>
+            </button>
+            <button id="btn-mobile-active-skill" class="sk-round-btn active-skill-btn" aria-label="主动技能">
+              <span class="sk-btn-ico" id="mobile-active-skill-ico">🔫</span>
+              <span class="sk-btn-lbl" id="mobile-active-skill-lbl">技能</span>
+            </button>
+            <button id="btn-mobile-roll" class="sk-round-btn roll-btn" aria-label="翻滚">
+              <span class="sk-btn-ico">💨</span>
+              <span class="sk-btn-lbl" id="mobile-roll-lbl">翻滚</span>
+            </button>
+            <button id="btn-mobile-swap" class="sk-round-btn swap-btn" aria-label="换武器">
+              <span class="sk-btn-ico">🔄</span>
+              <span class="sk-btn-lbl" id="mobile-swap-lbl">换枪</span>
+            </button>
+            <div id="aim-joystick-zone" class="aim-joystick-zone" aria-label="瞄准射击摇杆">
+              <div id="aim-joystick-base" class="aim-joystick-base">
+                <div id="aim-joystick-knob" class="aim-joystick-knob">🔥</div>
+              </div>
+              <span class="stick-hint">瞄准/射击</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Title Overlay (V4: Character, Difficulty, Endless, Meta, Achievements) -->
+      <!-- Title Overlay (Pixel Wasteland Command Board) -->
       <div id="start-screen" class="overlay">
-        <div class="panel start-panel v4-start-panel">
-          <div class="badge-tag">TOP-DOWN ROGUELIKE SHOOTER · V4 深度构筑版</div>
-          <h1>末日清道夫</h1>
-          <div id="title-records" class="records-strip"></div>
-
-          <div class="setup-section">
-            <div class="setup-label">选择幸存者（不同属性、初始武器与被动）</div>
-            <div id="char-select-grid" class="char-grid"></div>
+        <div class="panel start-panel">
+          <div class="start-header">
+            <div>
+              <div class="badge-tag">WASTELAND ROGUELIKE · V7 横屏双摇杆 · 主动技能</div>
+              <h1>末日清道夫</h1>
+            </div>
+            <div id="title-records" class="records-strip"></div>
           </div>
 
-          <div class="setup-row-inline">
-            <div class="setup-block">
-              <div class="setup-label">难度选择</div>
-              <div id="diff-select-row" class="pill-toggle-row"></div>
+          <div class="start-body-grid">
+            <div class="start-col-main">
+              <div class="setup-section">
+                <div class="setup-label">选择幸存者 · 每局随机进入 医院 / 地铁 / 学校</div>
+                <div id="char-select-grid" class="char-grid"></div>
+              </div>
             </div>
-            <div class="setup-block">
-              <div class="setup-label">初始武器 &amp; 模式</div>
-              <div class="pill-toggle-row">
-                <select id="start-weapon-select" class="compact-select" title="初始武器"></select>
-                <label class="endless-toggle">
-                  <input id="opt-endless" type="checkbox" />
-                  <span>无尽模式</span>
-                </label>
+
+            <div class="start-col-side">
+              <div id="daily-challenge-card" class="daily-card"></div>
+
+              <div class="setup-box">
+                <div class="setup-label">难度选择</div>
+                <div id="diff-select-row" class="pill-toggle-row"></div>
+              </div>
+
+              <div class="setup-box">
+                <div class="setup-label">初始武器 &amp; 模式</div>
+                <div class="pill-toggle-row">
+                  <select id="start-weapon-select" class="compact-select" title="初始武器"></select>
+                  <label class="endless-toggle">
+                    <input id="opt-endless" type="checkbox" />
+                    <span>无尽模式</span>
+                  </label>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="btn-row">
-            <button id="btn-start" class="primary-btn">开始突围</button>
-            <button id="btn-meta-title" class="secondary-btn accent-meta">🧬 永久成长</button>
-            <button id="btn-ach-title" class="secondary-btn">🏆 成就</button>
-            <button id="btn-codex-title" class="secondary-btn">📖 神器图鉴</button>
-            <button id="btn-settings-title" class="secondary-btn">⚙ 设置</button>
+          <div class="start-footer">
+            <button id="btn-start" class="primary-btn start-go-btn">▶ 开始突围</button>
+            <div class="btn-row start-sub-btns">
+              <button id="btn-meta-title" class="secondary-btn accent-meta">🧬 永久成长</button>
+              <button id="btn-leaderboard-title" class="secondary-btn">📊 排行榜</button>
+              <button id="btn-ach-title" class="secondary-btn">🏆 成就</button>
+              <button id="btn-codex-title" class="secondary-btn">📖 图鉴</button>
+              <button id="btn-settings-title" class="secondary-btn">⚙ 设置</button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Wave-End Brotato Shop / Black Market Modal -->
+      <!-- V7: Inter-Wave Rest 3-Choice Modal (Archero / Brotato) -->
+      <div id="rest-screen" class="overlay hidden">
+        <div class="panel levelup-panel">
+          <div class="badge-tag" style="color:#4ade80">WAVE REST · 波间短暂休整</div>
+          <h2 id="rest-title">第 1 波休整补给 · 三选一</h2>
+          <p class="subtitle">挑选一项战地补给后进入军火商店整备下一波。</p>
+          <div id="rest-cards" class="upgrade-cards"></div>
+        </div>
+      </div>
+
+      <!-- Wave-End Shop / Black Market Modal -->
       <div id="shop-screen" class="overlay hidden">
         <div class="panel shop-panel">
           <div class="shop-header">
@@ -136,7 +217,7 @@
           <div id="shop-offers" class="shop-offers-grid"></div>
           <div class="shop-owned-strip">
             <div class="shop-owned-col">
-              <span class="mini-label">当前持有武器（同名购买自动合成 白→蓝→紫→橙）</span>
+              <span class="mini-label">持有武器（同名自动合成 白→蓝→紫→橙）</span>
               <div id="shop-owned-weapons" class="owned-chips"></div>
             </div>
             <div class="shop-owned-col">
@@ -151,15 +232,22 @@
         </div>
       </div>
 
-      <!-- Level Up 3-Choice Modal + Build Panel -->
+      <!-- Level Up 3-Choice Modal (Queued + Defer + Quick Skip) -->
       <div id="levelup-screen" class="overlay hidden">
         <div class="panel levelup-panel">
-          <div class="badge-tag">LEVEL UP · 战术升级</div>
-          <h2>选择一项强化</h2>
+          <div class="levelup-head">
+            <div>
+              <div class="badge-tag">LEVEL UP · 战术升级</div>
+              <h2>选择一项强化</h2>
+            </div>
+            <span id="levelup-queue-badge" class="queue-badge hidden">待选 ×2</span>
+          </div>
           <div id="upgrade-cards" class="upgrade-cards"></div>
           <div id="build-summary-panel" class="build-summary-panel"></div>
-          <div class="btn-row">
-            <button id="btn-reroll" class="secondary-btn">🎲 免费刷新选项 (1)</button>
+          <div class="btn-row levelup-actions">
+            <button id="btn-reroll" class="secondary-btn">🎲 免费刷新 (1)</button>
+            <button id="btn-defer-levelup" class="secondary-btn defer-btn">⏳ 延后选择</button>
+            <button id="btn-skip-levelup" class="secondary-btn skip-btn">⚡ 跳过 (+血/+15材)</button>
           </div>
         </div>
       </div>
@@ -205,16 +293,36 @@
             </div>
           </div>
           <div id="achievements-list" class="codex-list"></div>
-          <button id="btn-close-ach" class="secondary-btn">关闭成就页</button>
+          <button id="btn-close-ach" class="secondary-btn" style="margin-top:10px">关闭成就页</button>
         </div>
       </div>
 
-      <!-- Victory Modal (Wave 20 Clear) -->
+      <!-- Leaderboard Modal -->
+      <div id="leaderboard-screen" class="overlay hidden">
+        <div class="panel codex-panel">
+          <div class="shop-header">
+            <div>
+              <div class="badge-tag" style="color:#38bdf8">LOCAL LEADERBOARD · 战绩排行榜</div>
+              <h2>历史最佳战绩榜</h2>
+            </div>
+          </div>
+          <div id="leaderboard-tabs" class="leaderboard-tabs">
+            <button class="lb-tab active" data-tab="byScore">🏅 最高分</button>
+            <button class="lb-tab" data-tab="byWave">🌊 最高波次</button>
+            <button class="lb-tab" data-tab="byKills">💀 最高击杀</button>
+            <button class="lb-tab" data-tab="daily">⚡ 每日挑战</button>
+          </div>
+          <div id="leaderboard-list" class="lb-list"></div>
+          <button id="btn-close-leaderboard" class="secondary-btn" style="margin-top:12px">返回主菜单</button>
+        </div>
+      </div>
+
+      <!-- Victory Modal -->
       <div id="victory-screen" class="overlay hidden">
         <div class="panel compact-panel">
-          <div class="badge-tag" style="color:#4ade80">MISSION COMPLETE · 突围成功</div>
-          <h2>🏆 通关第 20 波！</h2>
-          <p class="subtitle">你已击败终焉 Boss 并守住防线！你可以现在结算丰厚基因晶体，或继续挑战【无尽模式】冲击更高波次！</p>
+          <div id="victory-badge" class="badge-tag" style="color:#4ade80">MISSION COMPLETE · 突围成功</div>
+          <h2 id="victory-title">🏆 通关第 20 波！</h2>
+          <p id="victory-subtitle" class="subtitle">你已击败终焉 Boss 并守住防线！你可以现在结算丰厚基因晶体，或继续挑战【无尽模式】冲击更高波次！</p>
           <div class="btn-row">
             <button id="btn-continue-endless" class="primary-btn">♾ 继续无尽模式</button>
             <button id="btn-finish-victory" class="secondary-btn">🏆 结算通关奖励</button>
@@ -229,7 +337,7 @@
           <h2>合成隐藏神器</h2>
           <p class="subtitle">消耗 2 枚核心碎片，将两把普通枪械融合为传说级神器（保留原枪械）。</p>
           <div id="craft-list" class="craft-list"></div>
-          <button id="btn-close-craft" class="secondary-btn">返回战场</button>
+          <button id="btn-close-craft" class="secondary-btn" style="margin-top:10px">返回战场</button>
         </div>
       </div>
 
@@ -240,7 +348,7 @@
           <h2>隐藏神器图鉴与线索</h2>
           <p class="subtitle">收集核心碎片锻造、击杀坦克/精英/Boss 或击破地图四角裂纹暗门均可解锁。</p>
           <div id="codex-list" class="codex-list"></div>
-          <button id="btn-close-codex" class="secondary-btn">关闭图鉴</button>
+          <button id="btn-close-codex" class="secondary-btn" style="margin-top:10px">关闭图鉴</button>
         </div>
       </div>
 
@@ -267,7 +375,15 @@
               <input id="opt-dmgnum" type="checkbox" checked />
             </label>
             <label class="setting-row">
-              <span>手机虚拟摇杆 + 自动瞄准</span>
+              <span>自动瞄准辅助</span>
+              <input id="opt-autoaim" type="checkbox" checked />
+            </label>
+            <label class="setting-row">
+              <span>站定射击节奏（移动停火 · 站定射速 +38%）</span>
+              <input id="opt-stand-shoot" type="checkbox" />
+            </label>
+            <label class="setting-row">
+              <span>手机虚拟双摇杆 + 触控按钮</span>
               <input id="opt-mobile" type="checkbox" />
             </label>
           </div>
@@ -281,13 +397,15 @@
       <!-- Pause Overlay -->
       <div id="pause-screen" class="overlay hidden">
         <div class="panel compact-panel">
+          <div class="badge-tag">PAUSED · 战术暂停</div>
           <h2>游戏暂停</h2>
+          <div id="pause-meta-strip" class="pause-meta-strip"></div>
           <div id="pause-build-summary" class="build-summary-panel" style="margin-bottom:14px"></div>
-          <div class="btn-row">
-            <button id="btn-resume" class="primary-btn">继续战斗</button>
+          <div class="btn-row pause-btn-grid">
+            <button id="btn-resume" class="primary-btn">▶ 继续战斗</button>
             <button id="btn-settings-pause" class="secondary-btn">⚙ 设置</button>
-            <button id="btn-restart-pause" class="secondary-btn">重新开始</button>
-            <button id="btn-back-title" class="secondary-btn">返回主菜单</button>
+            <button id="btn-restart-pause" class="secondary-btn">🔄 重新开始</button>
+            <button id="btn-back-title" class="secondary-btn">🏠 返回主菜单</button>
           </div>
         </div>
       </div>
@@ -300,9 +418,9 @@
           <div id="new-record-banner" class="new-record-banner hidden">🏆 刷新历史最高纪录！</div>
           <div id="gameover-stats" class="stats-grid"></div>
           <div class="btn-row">
-            <button id="btn-restart" class="primary-btn">再来一局</button>
+            <button id="btn-restart" class="primary-btn">🔄 再来一局</button>
             <button id="btn-meta-over" class="secondary-btn accent-meta">🧬 永久成长</button>
-            <button id="btn-title-over" class="secondary-btn">返回主菜单</button>
+            <button id="btn-title-over" class="secondary-btn">🏠 返回主菜单</button>
           </div>
         </div>
       </div>
