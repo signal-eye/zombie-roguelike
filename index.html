@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>末日清道夫 · 废土肉鸽射击</title>
-    <script type="module" crossorigin src="./assets/index-CXNSdFlb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CUSJGNpP.css">
+    <script type="module" crossorigin src="./assets/index-DybWEeiH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bhx2QDh2.css">
   </head>
   <body>
     <div id="app">
@@ -74,8 +74,25 @@
               <span>杀 <strong id="kills-text">0</strong></span>
               <span class="hide-portrait">高 <strong id="hud-best-text">0</strong></span>
             </div>
+            <div class="poison-hud-strip" id="poison-hud-strip">☣ 毒圈准备中</div>
           </div>
           <div id="event-banner" class="event-banner hidden"></div>
+        </div>
+
+        <!-- V10: Non-Pausing TFT-Style Top Queued Upgrade Mini-Cards & Inline Drawer -->
+        <div id="top-upgrade-dock" class="top-upgrade-dock hidden">
+          <div id="upgrade-mini-queue" class="upgrade-mini-queue"></div>
+          <div id="upgrade-inline-drawer" class="upgrade-inline-drawer hidden">
+            <div class="inline-drawer-head">
+              <span id="inline-drawer-title" class="inline-drawer-title">⚡ 选择强化（战斗不暂停）</span>
+              <div class="inline-drawer-tools">
+                <button id="btn-inline-reroll" class="inline-tool-btn" type="button">🎲 刷新(1)</button>
+                <button id="btn-inline-skip" class="inline-tool-btn skip" type="button">⚡ 跳过(+血材)</button>
+                <button id="btn-inline-collapse" class="inline-tool-btn" type="button">▲ 收起</button>
+              </div>
+            </div>
+            <div id="inline-upgrade-cards" class="inline-upgrade-cards"></div>
+          </div>
         </div>
 
         <!-- Top-Right: Resources + Pause/Tools (Minimap sits directly below on canvas) -->
@@ -105,14 +122,14 @@
           <div id="weapon-bar" class="weapon-bar"></div>
         </div>
 
-        <!-- V7: Landscape-First Dual-Stick Mobile Controls -->
+        <!-- V10: Floating Left Follow-Thumb Joystick + Right Twin-Stick Controls -->
         <div id="mobile-controls" class="mobile-controls hidden">
-          <!-- Left Move Joystick -->
+          <!-- Left-half touch capture zone: spawns floating base under finger anywhere in left half -->
+          <div id="left-touch-pad" class="left-touch-pad" aria-label="左半屏浮动跟手摇杆区"></div>
           <div id="joystick-zone" class="joystick-zone">
             <div id="joystick-base" class="joystick-base">
               <div id="joystick-knob" class="joystick-knob"></div>
             </div>
-            <span class="stick-hint">移动</span>
           </div>
 
           <!-- Right Aim & Shoot Joystick + Action Buttons Cluster -->
@@ -155,7 +172,7 @@
         <div class="panel start-panel">
           <div class="start-header">
             <div>
-              <div class="badge-tag">WASTELAND ROGUELIKE · V9 巨兽领主 · 战术投掷 · 双端适配</div>
+              <div class="badge-tag">WASTELAND ROGUELIKE · V10 毒圈空投 · 满级进化 · 不暂停天赋</div>
               <h1>末日清道夫</h1>
             </div>
             <div id="title-records" class="records-strip"></div>
@@ -428,6 +445,7 @@
           <div id="gameover-badge" class="badge-tag danger">MISSION FAILED</div>
           <h2 id="gameover-title">阵亡结算</h2>
           <div id="new-record-banner" class="new-record-banner hidden">🏆 刷新历史最高纪录！</div>
+          <div id="gameover-weapons" class="gameover-weapons"></div>
           <div id="gameover-stats" class="stats-grid"></div>
           <div class="btn-row">
             <button id="btn-restart" class="primary-btn">🔄 再来一局</button>
