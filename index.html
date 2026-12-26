@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>末日清道夫 · 废土肉鸽射击</title>
-    <script type="module" crossorigin src="./assets/index-DybWEeiH.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bhx2QDh2.css">
+    <script type="module" crossorigin src="./assets/index-CvZaISUa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DtQa_Ea3.css">
   </head>
   <body>
     <div id="app">
@@ -74,7 +74,10 @@
               <span>杀 <strong id="kills-text">0</strong></span>
               <span class="hide-portrait">高 <strong id="hud-best-text">0</strong></span>
             </div>
-            <div class="poison-hud-strip" id="poison-hud-strip">☣ 毒圈准备中</div>
+            <div class="wave-status-row">
+              <span class="env-hud-strip day" id="env-hud-strip">☀️昼·晴</span>
+              <span class="poison-hud-strip" id="poison-hud-strip">☣ 毒圈准备中</span>
+            </div>
           </div>
           <div id="event-banner" class="event-banner hidden"></div>
         </div>
@@ -116,6 +119,13 @@
 
         <!-- Edge-aligned Compact Toast -->
         <div id="banner-toast" class="banner-toast hidden"></div>
+
+        <!-- V11: Survivor Tactical Order Bar (shown only when >=1 teammate rescued) -->
+        <div id="ally-order-bar" class="ally-order-bar hidden" aria-label="队友指令">
+          <button type="button" class="ally-order-btn active" data-order="follow" title="跟随护卫 [Z]">🤝 跟随</button>
+          <button type="button" class="ally-order-btn" data-order="hold" title="原地守点 [X]">🛡 守点</button>
+          <button type="button" class="ally-order-btn" data-order="loot" title="安全拾取 [C]">🧲 捡物</button>
+        </div>
 
         <!-- Bottom Weapon Hotbar (Desktop / Landscape) -->
         <div class="hud-bottom">
@@ -172,7 +182,7 @@
         <div class="panel start-panel">
           <div class="start-header">
             <div>
-              <div class="badge-tag">WASTELAND ROGUELIKE · V10 毒圈空投 · 满级进化 · 不暂停天赋</div>
+              <div class="badge-tag">WASTELAND ROGUELIKE · V11 昼夜天气 · 队友指令 · 每日突变 · BOSS破位</div>
               <h1>末日清道夫</h1>
             </div>
             <div id="title-records" class="records-strip"></div>
@@ -187,6 +197,7 @@
             </div>
 
             <div class="start-col-side">
+              <div id="daily-mutation-card" class="daily-mutation-card"></div>
               <div id="daily-challenge-card" class="daily-card"></div>
 
               <div class="setup-box">
@@ -445,6 +456,7 @@
           <div id="gameover-badge" class="badge-tag danger">MISSION FAILED</div>
           <h2 id="gameover-title">阵亡结算</h2>
           <div id="new-record-banner" class="new-record-banner hidden">🏆 刷新历史最高纪录！</div>
+          <div id="gameover-mutation" class="gameover-mutation hidden"></div>
           <div id="gameover-weapons" class="gameover-weapons"></div>
           <div id="gameover-stats" class="stats-grid"></div>
           <div class="btn-row">
