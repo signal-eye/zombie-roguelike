@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>末日清道夫 · 废土肉鸽射击</title>
-    <script type="module" crossorigin src="./assets/index-CqHdrwpU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-IOquxgUx.css">
+    <script type="module" crossorigin src="./assets/index-CXNSdFlb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CUSJGNpP.css">
   </head>
   <body>
     <div id="app">
@@ -52,6 +52,8 @@
           </div>
           <div class="sk-left-sub">
             <button class="sk-pill skill-pill ready" id="skill-pill" title="释放角色主动技能 [Shift / 右键]">🔫 技能 [Shift]</button>
+            <button class="sk-pill throw-pill ready" id="throw-pill" title="朝瞄准方向扔出投掷物 [G]（右键切换瓶种）">🔥 燃烧瓶 ×2 [G]</button>
+            <button class="sk-pill throw-switch-pill" id="btn-switch-throw-hud" title="切换燃烧瓶 / 冰冻瓶 [T]">🔄 切❄️ [T]</button>
             <span class="sk-pill ready" id="roll-pill">翻滚 [Space]</span>
             <div id="statue-buffs" class="statue-buffs"></div>
             <div id="teammate-panel" class="teammate-panel"></div>
@@ -118,6 +120,14 @@
             <button id="btn-mobile-autoaim" class="sk-mini-toggle active" aria-label="切换自瞄">
               <span id="mobile-autoaim-lbl">🎯 自瞄开</span>
             </button>
+            <button id="btn-mobile-throw-switch" class="sk-mini-toggle throw-switch-mini" aria-label="切换投掷物">
+              <span id="mobile-throw-switch-lbl">🔄 切❄️</span>
+            </button>
+            <button id="btn-mobile-throw" class="sk-round-btn throw-btn" aria-label="投掷物">
+              <span class="sk-throw-badge" id="mobile-throw-count">×2</span>
+              <span class="sk-btn-ico" id="mobile-throw-ico">🔥</span>
+              <span class="sk-btn-lbl" id="mobile-throw-lbl">燃烧瓶</span>
+            </button>
             <button id="btn-mobile-active-skill" class="sk-round-btn active-skill-btn" aria-label="主动技能">
               <span class="sk-btn-ico" id="mobile-active-skill-ico">🔫</span>
               <span class="sk-btn-lbl" id="mobile-active-skill-lbl">技能</span>
@@ -145,7 +155,7 @@
         <div class="panel start-panel">
           <div class="start-header">
             <div>
-              <div class="badge-tag">WASTELAND ROGUELIKE · V8 移动端 UI 大修 · 双摇杆</div>
+              <div class="badge-tag">WASTELAND ROGUELIKE · V9 巨兽领主 · 战术投掷 · 双端适配</div>
               <h1>末日清道夫</h1>
             </div>
             <div id="title-records" class="records-strip"></div>
