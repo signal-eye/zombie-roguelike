@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>末日清道夫 · 废土肉鸽射击</title>
-    <script type="module" crossorigin src="./assets/index-CvZaISUa.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DtQa_Ea3.css">
+    <script type="module" crossorigin src="./assets/index-D2Sh5ZI8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dvz22vYH.css">
   </head>
   <body>
     <div id="app">
@@ -70,6 +70,7 @@
             </div>
             <div class="sk-wave-meta">
               <span class="map-pill" id="map-pill">🏥 医院</span>
+              <span class="depth-hud-strip" id="depth-hud-strip">🕳️1层 ×1.00</span>
               <span>分 <strong id="score-text">0</strong></span>
               <span>杀 <strong id="kills-text">0</strong></span>
               <span class="hide-portrait">高 <strong id="hud-best-text">0</strong></span>
@@ -119,6 +120,9 @@
 
         <!-- Edge-aligned Compact Toast -->
         <div id="banner-toast" class="banner-toast hidden"></div>
+
+        <!-- V12: Super Artifact Fusion Dramatic Banner -->
+        <div id="fusion-banner" class="fusion-banner hidden"></div>
 
         <!-- V11: Survivor Tactical Order Bar (shown only when >=1 teammate rescued) -->
         <div id="ally-order-bar" class="ally-order-bar hidden" aria-label="队友指令">
@@ -182,7 +186,7 @@
         <div class="panel start-panel">
           <div class="start-header">
             <div>
-              <div class="badge-tag">WASTELAND ROGUELIKE · V11 昼夜天气 · 队友指令 · 每日突变 · BOSS破位</div>
+              <div class="badge-tag">WASTELAND ROGUELIKE · V12 撤离深入 · 神器融合 · 诅咒契约</div>
               <h1>末日清道夫</h1>
             </div>
             <div id="title-records" class="records-strip"></div>
@@ -193,6 +197,14 @@
               <div class="setup-section">
                 <div class="setup-label">选择幸存者 · 每局随机进入 医院 / 地铁 / 学校</div>
                 <div id="char-select-grid" class="char-grid"></div>
+              </div>
+              <div class="setup-section pact-section">
+                <div class="setup-label pact-header-row">
+                  <span>📜 诅咒契约（开局可选 0–3 条换晶体倍率）</span>
+                  <span id="pact-total-badge" class="pact-total-badge">当前 ×1.00</span>
+                </div>
+                <div id="pact-select-grid" class="pact-grid"></div>
+                <div id="pact-stack-hint" class="pact-stack-hint"></div>
               </div>
             </div>
 
@@ -227,6 +239,28 @@
               <button id="btn-codex-title" class="secondary-btn">📖 图鉴</button>
               <button id="btn-settings-title" class="secondary-btn">⚙ 设置</button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V12: Every 5 Waves Greedy Extract or Delve Deeper Modal -->
+      <div id="extract-screen" class="overlay hidden">
+        <div class="panel extract-panel">
+          <div class="badge-tag" style="color:#f59e0b">EXTRACTION OR DELVE · 第 5/10/15… 波抉择</div>
+          <h2 id="extract-title">🚁 撤离还是深入？</h2>
+          <p id="extract-subtitle" class="subtitle">本波已清场！可带走全部基因晶体安全撤离，或深入下一层博取更高倍率。</p>
+          <div id="extract-queue-note" class="extract-queue-note hidden"></div>
+          <div class="extract-grid">
+            <button id="btn-extract-now" class="extract-card safe" type="button">
+              <div class="ec-badge">安全结算 · 零惩罚</div>
+              <div class="ec-title">🚁 立即撤离</div>
+              <div id="extract-safe-preview" class="ec-desc">带走全部 100% 基因晶体</div>
+            </button>
+            <button id="btn-delve-deeper" class="extract-card risk" type="button">
+              <div class="ec-badge">高危博弈 · +35%/层</div>
+              <div class="ec-title">🕳️ 深入下一层</div>
+              <div id="extract-delve-preview" class="ec-desc">奖励倍率 +35%，阵亡丢一半晶体</div>
+            </button>
           </div>
         </div>
       </div>
@@ -386,7 +420,8 @@
         <div class="panel codex-panel">
           <div class="badge-tag">ARTIFACT CODEX · 神器图鉴</div>
           <h2>隐藏神器图鉴与线索</h2>
-          <p class="subtitle">收集核心碎片锻造、击杀坦克/精英/Boss 或击破地图四角裂纹暗门均可解锁。</p>
+          <p class="subtitle">收集核心碎片锻造、击杀坦克/精英/Boss 或击破地图四角裂纹暗门均可解锁；凑齐指定两件隐藏神器自动融合超神器！</p>
+          <div id="codex-fusions-section" class="codex-fusions-section"></div>
           <div id="codex-list" class="codex-list"></div>
           <button id="btn-close-codex" class="secondary-btn" style="margin-top:10px">关闭图鉴</button>
         </div>
@@ -457,6 +492,8 @@
           <h2 id="gameover-title">阵亡结算</h2>
           <div id="new-record-banner" class="new-record-banner hidden">🏆 刷新历史最高纪录！</div>
           <div id="gameover-mutation" class="gameover-mutation hidden"></div>
+          <div id="gameover-penalty" class="gameover-penalty hidden"></div>
+          <div id="gameover-formula" class="gameover-formula hidden"></div>
           <div id="gameover-weapons" class="gameover-weapons"></div>
           <div id="gameover-stats" class="stats-grid"></div>
           <div class="btn-row">
