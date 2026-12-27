@@ -1,13 +1,27 @@
 Asset Credits & License Notice
 ==============================
 
-Game: 末日清道夫 (Doomsday Scavenger)
+Game: 末日清道夫 (Doomsday Scavenger) V14
 
-Sprites, Corpses, Gore FX, Blood Decals, Props, Weapons & Sound Effects:
+1. Core Sprites, Corpses, Gore FX, Blood Decals, Props, Weapons & Sound Effects:
 - Pack: Zombie Horde v3.4 - Free Starter (2D Top-Down + Audio)
 - Author: Arcade UI Forge
 - Source: https://arcadeuiforge.itch.io/zombie-horde
 - License: Free for commercial and personal use (may edit; do not resell or re-upload raw asset pack files).
 
-Procedural Assets:
-- Ground weathered asphalt / concrete slab texture, night fog mist, tactical flashlight lighting, and dark ambient BGM are procedurally generated via HTML5 Canvas 2D and Web Audio API.
+2. V14 Wave-Themed Zombie Families (15 Zombies, 4-Direction 12-Frame Walk Animations):
+- Pack A: Office Zombies - Free Walk Pack v1.1 (office_worker, office_woman, manager, intern, it_guy)
+  Author: GegX
+  Source: https://gegx.itch.io/office-zombies-walk
+  License: Free for commercial or personal use (no credit required; do not resell or redistribute raw asset files).
+- Pack B: Soldier Zombies - Free Walk Pack v1.1 (soldier, soldier_woman, heavy_soldier, officer, medic)
+  Author: GegX
+  Source: https://gegx.itch.io/soldier-zombies-walk
+  License: Free for commercial or personal use (no credit required; do not resell or redistribute raw asset files).
+- Pack C: Fresh Zombies Painted - Free Walk Pack v1.1 (fresh_zombie, shopper, heavy, old_man, teen)
+  Author: GegX
+  Source: https://gegx.itch.io/fresh-zombies-painted
+  License: Free for commercial or personal use (no credit required; do not resell or redistribute raw asset files).
+
+3. Procedural Assets:
+- Wasteland map textures (Hospital, Subway, School) and V14 Urban City Street tileset (asphalt roads, crosswalks, sidewalks, rooftops, glowing streetlights), night fog mist, tactical flashlight lighting, hunter warning SFX, and dark ambient BGM are procedurally generated via HTML5 Canvas 2D and Web Audio API.

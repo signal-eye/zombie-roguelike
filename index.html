@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>末日清道夫 · V13 双人联机废土肉鸽射击</title>
-    <script type="module" crossorigin src="./assets/index-D0AUN7QM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-UEsG6QFr.css">
+    <title>末日清道夫 · V14 尸潮导演·猎手追杀·城市废土</title>
+    <script type="module" crossorigin src="./assets/index-DBhsLfwx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DqbuismU.css">
   </head>
   <body>
     <div id="app">
@@ -77,6 +77,7 @@
             </div>
             <div class="wave-status-row">
               <span class="env-hud-strip day" id="env-hud-strip">☀️昼·晴</span>
+              <span class="director-hud-strip normal" id="director-hud-strip">🎬平稳</span>
               <span class="poison-hud-strip" id="poison-hud-strip">☣ 毒圈准备中</span>
             </div>
           </div>
@@ -195,7 +196,7 @@
         <div class="panel start-panel">
           <div class="start-header">
             <div>
-              <div class="badge-tag">WASTELAND ROGUELIKE · V13 双人联机 · 倒地救援 · 撤离深入</div>
+              <div class="badge-tag">WASTELAND ROGUELIKE · V14 尸潮导演 · 猎手追杀 · 城市主题 · 双人联机</div>
               <h1>末日清道夫</h1>
             </div>
             <div id="title-records" class="records-strip"></div>
@@ -204,7 +205,7 @@
           <div class="start-body-grid">
             <div class="start-col-main">
               <div class="setup-section">
-                <div class="setup-label">选择幸存者 · 每局随机进入 医院 / 地铁 / 学校</div>
+                <div class="setup-label">选择幸存者 · 废土（医院/地铁/学校）与 城市街区 主题轮换</div>
                 <div id="char-select-grid" class="char-grid"></div>
               </div>
               <div class="setup-section pact-section">
@@ -260,7 +261,7 @@
         <div class="panel coop-panel">
           <div class="coop-head">
             <div>
-              <div class="badge-tag" style="color:#38bdf8">WEBRTC P2P CO-OP · V13 点对点双人合作（免服务器）</div>
+              <div class="badge-tag" style="color:#38bdf8">WEBRTC P2P CO-OP · V14 点对点双人合作（免服务器）</div>
               <h2>🤝 双人联机突围大厅</h2>
             </div>
             <span id="coop-net-badge" class="coop-net-badge">⚪ 待连接</span>
@@ -507,9 +508,10 @@
       <!-- Artifact Codex Modal -->
       <div id="codex-screen" class="overlay hidden">
         <div class="panel codex-panel">
-          <div class="badge-tag">ARTIFACT CODEX · 神器图鉴</div>
-          <h2>隐藏神器图鉴与线索</h2>
-          <p class="subtitle">收集核心碎片锻造、击杀坦克/精英/Boss 或击破地图四角裂纹暗门均可解锁；凑齐指定两件隐藏神器自动融合超神器！</p>
+          <div class="badge-tag">ARTIFACT &amp; BESTIARY CODEX · V14 档案图鉴</div>
+          <h2>隐藏神器与 V14 尸潮图鉴</h2>
+          <p class="subtitle">收集核心碎片锻造、击杀坦克/猎手/Boss 或击破暗门均可解锁神器；凑齐两件指定神器自动融合超神器！</p>
+          <div id="codex-bestiary-section" class="codex-fusions-section"></div>
           <div id="codex-fusions-section" class="codex-fusions-section"></div>
           <div id="codex-list" class="codex-list"></div>
           <button id="btn-close-codex" class="secondary-btn" style="margin-top:10px">关闭图鉴</button>
